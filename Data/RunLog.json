@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-12-24",
+    "ref": "Day01",
+    "questions": 50,
+    "repeats": 0,
+    "bankSize": 50,
+    "cards": 20,
+    "revision": 0,
+    "labTasks": 5
+  }
+]
