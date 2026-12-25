@@ -8,5 +8,15 @@
     "cards": 20,
     "revision": 0,
     "labTasks": 5
+  },
+  {
+    "date": "2026-12-25",
+    "ref": "Day02",
+    "questions": 50,
+    "repeats": 0,
+    "bankSize": 110,
+    "cards": 20,
+    "revision": 10,
+    "labTasks": 5
   }
 ]

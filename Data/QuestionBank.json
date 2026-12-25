@@ -948,5 +948,1145 @@
     "explanation": "Free Edition allows up to 5 concurrent job tasks per account. It is serverless only, and it has one SQL warehouse, capped at 2X-Small.",
     "source": "https://docs.databricks.com/aws/en/getting-started/free-edition-limitations",
     "published": "2026-12-24"
+  },
+  {
+    "id": "Day02Q01",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A nightly COPY INTO loads CSV files from a volume. Tonight the job ran twice by accident, and no new files arrived between the runs. What did the second run do?",
+    "options": [
+      "It skipped every file, so no rows were added",
+      "It replaced the table with the same rows",
+      "It failed because the files were already registered",
+      "It appended all of the rows a second time"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "COPY INTO is idempotent. It keeps track of the files it has loaded and skips them on the next run, so an accidental rerun is harmless.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q02",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A supplier corrects sales_0412.csv and uploads it under the same name. The file was loaded by COPY INTO last week. What happens at the next scheduled run with default options?",
+    "options": [
+      "The corrected file replaces last week's rows in the table",
+      "The run fails and reports a checksum mismatch",
+      "Only the changed lines in the file are appended",
+      "The corrected file is skipped, because it was loaded before"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Files that were already loaded are skipped even if they have been modified since. You would have to reload the file on purpose and deal with the old rows.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q03",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "You emptied a test table with DELETE and want COPY INTO to load the same landing files again. Which setting do you add?",
+    "options": [
+      "COPY_OPTIONS ('force' = 'true')",
+      "COPY_OPTIONS ('mergeSchema' = 'true')",
+      "FORMAT_OPTIONS ('reload' = 'true')",
+      "FORMAT_OPTIONS ('ignoreMissingFiles' = 'true')"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "The force copy option turns idempotency off, so files are loaded whether or not they were loaded before. Its default is false.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q04",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A developer leaves 'force' = 'true' in a COPY INTO statement that runs every hour over a growing folder. What is the likely result?",
+    "options": [
+      "Missing rows, because older files are ignored",
+      "Slower runs, but the row counts stay correct",
+      "A schema error on the second hourly run",
+      "Duplicate rows, as every run loads all of the files again"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "With force set to true, COPY INTO stops skipping files that it has loaded. Each hourly run appends the whole folder again.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q05",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "New files in a feed sometimes contain an extra column. The COPY INTO target table should gain that column by itself. Which option controls this?",
+    "options": [
+      "force in COPY_OPTIONS",
+      "mergeSchema in FORMAT_OPTIONS",
+      "inferSchema in FORMAT_OPTIONS",
+      "mergeSchema in COPY_OPTIONS"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "The copy option mergeSchema evolves the target Delta table. The format option with the same name only merges the schemas of the source files with each other.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q06",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "In COPY INTO, what does 'mergeSchema' = 'true' do when it sits inside FORMAT_OPTIONS?",
+    "options": [
+      "It adds new columns to the target Delta table",
+      "It converts every source column to STRING",
+      "It joins the source rows to the target rows",
+      "It combines the schemas found across the source files"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Inside FORMAT_OPTIONS the setting applies to reading: schemas from several source files are merged. Changing the target table needs the copy option.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q07",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "You want COPY INTO to work out the columns of a new JSON feed during the first load. Which preparation is enough?",
+    "options": [
+      "Create an external table over the JSON files and use it as the target",
+      "Create an empty Delta table with no columns, then load with mergeSchema on",
+      "Create a view over the JSON files and use it as the target",
+      "Nothing, since COPY INTO creates the target table when it is missing"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "COPY INTO needs an existing Delta table, but since Databricks Runtime 11.3 LTS that table can have no schema. The copy option mergeSchema then fills in the columns.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q08",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A colleague creates a Delta table with no columns for COPY INTO, then tries INSERT INTO on it before any file has been loaded. What happens?",
+    "options": [
+      "The insert waits until COPY INTO has run once",
+      "The insert is not supported on a schemaless table",
+      "The insert works and sets the table's columns",
+      "The insert works but stores each row as one string"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "An empty schemaless table can't be used outside COPY INTO. Once COPY INTO has loaded data and set the schema, the table behaves normally.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q09",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "Before loading a 2 TB drop from a new partner, you want to know if the files parse and fit the table, without writing a row. What do you add to COPY INTO?",
+    "options": [
+      "VALIDATE ALL",
+      "FORMAT_OPTIONS ('mode' = 'PERMISSIVE')",
+      "DRY RUN",
+      "COPY_OPTIONS ('force' = 'false')"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "VALIDATE checks parsing, schema match and constraints without writing to the table. DRY RUN belongs to VACUUM.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q10",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A folder holds files named file_a.csv to file_z.csv. A COPY INTO statement must load only a to g. Which clause does this in the shortest way?",
+    "options": [
+      "FILES = ('file_a.csv' TO 'file_g.csv')",
+      "FILES = ('file_[a-g].csv')",
+      "PATTERN = 'file_[a-g].csv'",
+      "PATTERN = 'file_{a-g}.csv'"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "PATTERN takes a glob, and [a-g] matches one character in that range. FILES takes exact names, and braces hold a comma-separated list of strings.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q11",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "An engineer writes one COPY INTO statement with both a FILES list and a PATTERN. What should a reviewer say?",
+    "options": [
+      "The two clauses can't be used together, so pick one",
+      "PATTERN has to come before FILES for this to work",
+      "Fine, because PATTERN filters the FILES list",
+      "Fine, because files matching either clause are loaded"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "The syntax allows FILES or PATTERN, never both. Use FILES for a known list and PATTERN for a rule.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q12",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A script builds a COPY INTO statement with a FILES list of 4,000 file names, and the statement fails. Which limit did it hit?",
+    "options": [
+      "FILES accepts at most 1,000 names",
+      "COPY INTO reads at most 500 files per folder",
+      "COPY INTO loads at most 2 GB per run",
+      "FILES accepts at most 100 names"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "The FILES list is limited to 1,000 names. Loading a whole folder, or using PATTERN, avoids the long list.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q13",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A CSV feed stores dates as text in a column named dt. You want a DATE column called order_date in the bronze table, using a single COPY INTO. How?",
+    "options": [
+      "Add 'order_date' = 'dt' to the COPY_OPTIONS",
+      "Rename and cast the column in the PATTERN clause",
+      "Add a WHERE clause that casts dt after FILEFORMAT",
+      "Put a SELECT with to_date(dt) AS order_date in the FROM clause"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "COPY INTO accepts FROM (SELECT ... FROM 'path'), so you can cast, rename and add columns while loading.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q14",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "Which SELECT is NOT allowed inside the FROM clause of COPY INTO?",
+    "options": [
+      "One that casts amount to DOUBLE",
+      "One that has GROUP BY store_id",
+      "One that adds a constant column",
+      "One that uses a window function"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Expressions, constants and window operations are allowed. Aggregates only work over the whole input, and GROUP BY is not supported.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q15",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A headerless CSV file has three columns. In a COPY INTO subquery, how do you refer to the first one?",
+    "options": [
+      "_c0",
+      "$1",
+      "_metadata.col0",
+      "col1"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Without a header Spark names CSV columns _c0, _c1, _c2 and so on. A typical line is SELECT _c0::bigint AS key.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q16",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "You load headerless CSV files with COPY INTO orders BY POSITION. The files have five columns and the table has six ordinary columns. What happens?",
+    "options": [
+      "The sixth column is filled with NULL",
+      "The files are skipped and counted as corrupt",
+      "The statement fails, as the column counts differ",
+      "The table is changed to five columns"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "BY POSITION matches columns by their order and raises an error when the counts don't match. Naming the target columns in a list lets you leave some out.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q17",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A COPY INTO statement lists only (id, amount) as target columns. The table also has a nullable column note with no default. What value does note get for the new rows?",
+    "options": [
+      "The text 'note'",
+      "An empty string",
+      "NULL",
+      "The value from the previous row"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "A column that isn't listed gets its default, or NULL if there is no default. The statement would fail only if note were declared NOT NULL.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q18",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "Some CSV files in a folder were cut off during upload and can't be read. The COPY INTO load should carry on with the good files. Which option helps?",
+    "options": [
+      "FORMAT_OPTIONS ('ignoreCorruptFiles' = 'true')",
+      "COPY_OPTIONS ('skipErrors' = 'true')",
+      "FORMAT_OPTIONS ('header' = 'false')",
+      "COPY_OPTIONS ('force' = 'true')"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "With ignoreCorruptFiles, unreadable files are skipped and the result reports them in num_skipped_corrupt_files.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q19",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "COPY INTO skipped two corrupt files last night. The supplier has now replaced them with good copies. What do you need to do?",
+    "options": [
+      "Rename both files, because COPY INTO ignores names it has seen",
+      "Run the same statement again, because skipped corrupt files aren't recorded as loaded",
+      "Run it with force on, because every file it has seen is marked as loaded",
+      "Drop the table and load the whole folder from the start"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Corrupt files that were skipped are not tracked as loaded. A later run picks them up once they can be read.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q20",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "An analyst must run COPY INTO main.bronze.sales from files in the volume main.landing.drops. She can already write to the table. Which privilege does she need on the source?",
+    "options": [
+      "CREATE VOLUME on the catalog",
+      "SELECT on the landing schema",
+      "READ VOLUME on the volume",
+      "READ FILES on the metastore"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Reading files through a volume needs READ VOLUME. READ FILES is the matching privilege when the path belongs to an external location.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/unity-catalog",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q21",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "A team can load landing data through a Unity Catalog volume or straight from an s3:// path covered by an external location. Which does Databricks recommend for COPY INTO?",
+    "options": [
+      "The volume path, such as /Volumes/main/landing/drops",
+      "A DBFS mount that points at the bucket",
+      "The s3:// path, because volumes don't support COPY INTO",
+      "The s3:// path with keys typed into the statement"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Both work, but the documentation prefers volumes for ingestion. The path starts with /Volumes, then catalog, schema and volume name.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/unity-catalog",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q22",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "Two teams run COPY INTO on the same Delta table at the same time, from the same folder. What is the risk?",
+    "options": [
+      "Nothing, because Delta merges both sets of rows",
+      "A transaction conflict, as both runs pick the same files",
+      "The table is locked for reading until both runs end",
+      "One team's files are deleted from the folder"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Concurrent runs on one table are supported when each reads a different set of files. Overlapping sets can end in a transaction conflict.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q23",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "COPY INTO",
+    "question": "To speed up a load of 600 files, a developer starts 600 COPY INTO commands in parallel, one per file. What would you suggest?",
+    "options": [
+      "The same 600 commands with VALIDATE added",
+      "One command over the folder, which usually performs better",
+      "600 commands in sequence, to avoid small transactions",
+      "Two commands per file, so that a failed one has a spare"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Running COPY INTO in parallel isn't meant as a way to go faster. A single command with many files usually beats many commands with one file each.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q24",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "A landing folder now holds several million small files and gets more every minute. The current COPY INTO job is slow. What should replace it?",
+    "options": [
+      "COPY INTO with the force option",
+      "The file upload page in the workspace",
+      "Auto Loader",
+      "A CREATE TABLE AS SELECT every hour"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "The COPY INTO reference recommends Auto Loader for directories with very many files. It keeps a record of discovered files and handles new ones as they arrive.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q25",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "A new SQL-only team needs to keep loading files from cloud storage into a table. The COPY INTO page points SQL users to a different object for this. Which one?",
+    "options": [
+      "A shallow clone",
+      "A temporary view",
+      "A foreign catalog",
+      "A streaming table"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Databricks recommends streaming tables to SQL users for file ingestion that has to scale. COPY INTO still works and is still in the exam guide.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q26",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "An analyst has one 40 MB CSV on a laptop and needs it as a managed table today. No pipeline will reuse it. What is the simplest route?",
+    "options": [
+      "An Auto Loader stream with a file arrival trigger",
+      "A JDBC connection from Databricks to the laptop",
+      "The Create or modify table page, using file upload",
+      "A Lakeflow Connect connector for local files"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "The upload page takes small local files, previews 50 rows and creates a managed Delta table. The other choices are for repeated loads.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/create-or-modify-table",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q27",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "A user tries to load a 6 GB CSV through the table upload page and it is rejected. Why?",
+    "options": [
+      "The page only accepts Parquet and Avro files",
+      "CSV files must be zipped before uploading",
+      "The page needs at least two files per upload",
+      "The files in one upload must total less than 2 GB"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "An upload can hold up to 10 files and must stay under 2 GB in total. Zip files aren't supported. Put a larger file in a volume and load it from there.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/create-or-modify-table",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q28",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "A batch job reads its whole source every night and overwrites the result. Late corrections to old records are common. What is the main benefit of this design?",
+    "options": [
+      "It remembers which records it has already read",
+      "It gives results within a few milliseconds",
+      "The result always reflects every record now in the source",
+      "It reads the smallest possible amount of data"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Full batch reprocesses everything, so late changes are picked up with simple logic. The price is repeated work and higher latency.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/incremental",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q29",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Choosing a method",
+    "question": "How does streaming ingestion know which data is new, when a plain batch read does not?",
+    "options": [
+      "It compares every source row with the target",
+      "It asks the source system for a change log",
+      "It deletes each source file after reading",
+      "It stores its progress in a checkpoint"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A stream records what it has processed in a checkpoint and continues from there. A plain batch read has no such memory and reads all the data that's available.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/incremental",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q30",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "You want to look at raw JSON files in a volume with one SQL query, and create no table yet. Which query works?",
+    "options": [
+      "DESCRIBE '/Volumes/main/landing/events' AS json",
+      "SELECT * FROM main.landing.events WITH FORMAT json",
+      "SELECT * FROM read_files('/Volumes/main/landing/events', format => 'json')",
+      "SELECT * FROM COPY INTO '/Volumes/main/landing/events'"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "read_files is a table-valued function that reads files straight from a path. It can also detect the format by itself if you leave format out.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q31",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "read_files infers zip_code as INT and leading zeros are lost. All the other inferred types are right. What is the smallest fix?",
+    "options": [
+      "Add schemaHints => 'zip_code STRING'",
+      "Write out the full schema for all 60 columns",
+      "Add schemaEvolutionMode => 'none'",
+      "Add header => false so that types are ignored"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "schemaHints overrides the inferred type of the columns you name and leaves the rest alone.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q32",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "A query on read_files returns a column called _rescued_data that nobody asked for. What is it for?",
+    "options": [
+      "It holds the path of files that were deleted",
+      "It holds rows recovered with UNDROP",
+      "It holds values that did not fit the schema",
+      "It holds a backup copy of every source row"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "read_files adds the rescued data column by default. A value of the wrong type or from an unexpected column lands there as JSON, so it isn't lost.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q33",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "Bronze rows need the name of the file they came from. Your query is SELECT * FROM read_files(...). What must change?",
+    "options": [
+      "Join the result to DESCRIBE HISTORY on version",
+      "Select _metadata.file_name by name, since * leaves it out",
+      "Turn on rescuedDataColumn, which stores only file names",
+      "Nothing, because * already returns the file name"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "_metadata is a hidden column with fields such as file_path, file_name and file_modification_time. It appears only when you select it.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/file-metadata-column",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q34",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "A folder contains region=north/ and region=south/ with Parquet files inside. The files have no region column. What does read_files return?",
+    "options": [
+      "The data plus a region column taken from the folder names",
+      "An error, because the files are not in one folder",
+      "Two result sets, one for each region",
+      "The data only, with no trace of the folders"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Folders named key=value are treated as Hive-style partitions, and read_files adds the key as a column.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q35",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "A finance load must stop at the first malformed CSV line. Which parse mode do you set?",
+    "options": [
+      "STRICT",
+      "FAILFAST",
+      "DROPMALFORMED",
+      "PERMISSIVE"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "FAILFAST aborts the read. PERMISSIVE puts NULL in fields it can't parse, and DROPMALFORMED removes the line. STRICT isn't a parse mode.",
+    "source": "https://docs.databricks.com/aws/en/query/formats/csv",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q36",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "No parse mode was set, and a CSV amount column has the text 'n/a' in a few rows. The schema says DOUBLE. What does Spark return for those cells?",
+    "options": [
+      "NULL",
+      "An exception",
+      "0.0",
+      "The text 'n/a'"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "The default mode is PERMISSIVE. A field that can't be parsed becomes NULL and the row is kept, so count the NULLs after loading.",
+    "source": "https://docs.databricks.com/aws/en/query/formats/csv",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q37",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "You load a CSV with your own schema, but two columns in the file have swapped places since last month. The header is present. What is the danger?",
+    "options": [
+      "Values land in the wrong columns, as CSV fields are matched by position",
+      "The whole file is read as a single STRING column",
+      "Both columns are dropped and reported in _rescued_data",
+      "None, because Spark always matches CSV columns by header name"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "CSV has no built-in column metadata, so a supplied schema is applied by position. Check the header before you trust the load.",
+    "source": "https://docs.databricks.com/aws/en/query/formats/csv",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q38",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "spark.read.json returns mostly NULLs and a _corrupt_record column. Each file holds one pretty-printed object spread over 30 lines. What do you change?",
+    "options": [
+      "Convert the files to UTF-16 first",
+      "Set the header option to true",
+      "Set the multiLine option to true",
+      "Set the sep option to a newline"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "By default Spark expects one complete JSON object per line. An object spread across lines needs multiLine set to true.",
+    "source": "https://docs.databricks.com/aws/en/query/formats/json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q39",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "The STRING column raw holds {\"owner\":{\"city\":\"Kochi\"}}. Which expression returns the city?",
+    "options": [
+      "raw.owner.city",
+      "raw:owner.city",
+      "raw->owner->city",
+      "raw[owner][city]"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "For a JSON string, a colon starts the path and dots go deeper. Dot notation without the colon is for real STRUCT columns.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q40",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "raw:price returns the price from a JSON string column, but SUM needs a number. Which expression gives you a DOUBLE?",
+    "options": [
+      "raw:price:double",
+      "raw:price::double",
+      "double:raw.price",
+      "raw::price(double)"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Values taken out of a JSON string with the colon come back as strings. The :: operator casts them.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q41",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "A JSON string column has the key owner in lower case. raw:['OWNER'] returns NULL but raw:OWNER works. Why?",
+    "options": [
+      "Bracket notation is case-sensitive for JSON strings",
+      "Quotes turn the key into a literal string value",
+      "Bracket notation only works on numeric positions",
+      "Upper case is only allowed on VARIANT columns"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "With plain names, JSON string extraction ignores case. Names in brackets and quotes must match exactly.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q42",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "You need the isbn of every book from the JSON array raw:store.book, where raw is a STRING column. Which path do you use?",
+    "options": [
+      "raw:store.book.all.isbn",
+      "raw:store.book[0].isbn",
+      "raw:store.book[*].isbn",
+      "raw:store.book[-1].isbn"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "[*] takes the subfield from all elements of the array. [0] would return the first book only.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q43",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "orders has a real ARRAY<STRUCT<sku, qty>> column called items. You need one row per item. Which function do you use?",
+    "options": [
+      "explode(items)",
+      "collect_list(items)",
+      "to_json(items)",
+      "schema_of_json(items)"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "explode turns each array element into its own row. collect_list goes the other way and gathers rows into an array.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/complex-types",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q44",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "After exploding items, 212 orders vanished from the result. In those orders items is NULL. How do you keep them?",
+    "options": [
+      "Use explode_outer in place of explode",
+      "Add DISTINCT to the select list",
+      "Use collect_set in place of explode",
+      "Set multiLine to true when reading"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "explode returns no rows for a NULL collection. explode_outer returns one row with NULLs, so the order stays in the result.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/explode_outer",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q45",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "The STRING column payload holds JSON objects that all have the same known fields. You want a typed STRUCT column. Which call does it?",
+    "options": [
+      "explode(payload, 'id INT, amount DOUBLE')",
+      "CAST(payload AS JSON)",
+      "to_json(payload, 'id INT, amount DOUBLE')",
+      "from_json(payload, 'id INT, amount DOUBLE')"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "from_json parses a JSON string into native types and needs a schema. to_json does the reverse.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/from_json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q46",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "from_json('{\"a\":1}', 'A INT') returns {\"A\": null}. What went wrong?",
+    "options": [
+      "The number 1 can't be read as an INT",
+      "The field name in the schema has a different case from the key",
+      "A JSON object needs at least two keys to parse",
+      "The schema has to be written as JSON as well"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Names in the from_json schema are case-sensitive and must match the JSON exactly. Writing 'a INT' fixes it.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/from_json",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q47",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Nested JSON",
+    "question": "Events arrive as JSON whose fields change every week. Databricks Runtime is 16.4. Which column type does Databricks recommend for storing them?",
+    "options": [
+      "MAP<STRING, STRING>, filled with explode",
+      "VARIANT, filled with parse_json",
+      "STRING, filled with to_json",
+      "BINARY, filled with the raw file"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "VARIANT stores semi-structured data without a fixed schema, and Databricks recommends it over JSON strings. It needs a recent runtime, which 16.4 is.",
+    "source": "https://docs.databricks.com/aws/en/semi-structured/variant-json-diff",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q48",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Batch writes",
+    "question": "A daily job reloads one day of a Delta table: 2026-12-20. Other days must stay untouched, and a source row with a different date should make the write fail. Which statement fits?",
+    "options": [
+      "TRUNCATE TABLE sales, followed by INSERT INTO sales",
+      "INSERT OVERWRITE sales SELECT * FROM staged",
+      "INSERT INTO sales REPLACE WHERE sale_date = '2026-12-20' SELECT * FROM staged",
+      "INSERT INTO sales SELECT * FROM staged"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "REPLACE WHERE deletes the rows that match and inserts the new ones in one transaction. By default it fails if an incoming row falls outside the condition.",
+    "source": "https://docs.databricks.com/aws/en/delta/selective-overwrite",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q49",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Batch writes",
+    "question": "What is left in an unpartitioned Delta table after INSERT OVERWRITE sales SELECT * FROM staged?",
+    "options": [
+      "The rows that exist in both tables",
+      "Only the rows from staged",
+      "The old rows, updated where keys match",
+      "The old rows plus the rows from staged"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "INSERT OVERWRITE truncates the table and then writes the query result. INSERT INTO is the version that appends.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02Q50",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Batch writes",
+    "question": "staged has the same columns as sales in a different order. INSERT INTO sales SELECT * FROM staged puts city names in the country column. What fixes it with the least typing?",
+    "options": [
+      "INSERT OVERWRITE sales SELECT * FROM staged",
+      "INSERT INTO sales SELECT DISTINCT * FROM staged",
+      "INSERT INTO sales REPLACE WHERE true SELECT * FROM staged",
+      "INSERT INTO sales BY NAME SELECT * FROM staged"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A plain insert matches columns by position. BY NAME matches them by their names, so the order in staged no longer matters.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ01",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "SQL warehouses",
+    "question": "A BI dashboard is slow. The query profile of its main query shows 90 GB under bytes spilled to disk, and no queries are waiting. What do you change on the SQL warehouse?",
+    "options": [
+      "Shorten the auto stop time",
+      "Switch the warehouse to a smaller size",
+      "Raise the maximum number of clusters",
+      "Pick a larger cluster size"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Spill means one query needs more memory than its cluster has, so the size has to go up. More clusters help when many queries are waiting.",
+    "source": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ02",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "SQL warehouses",
+    "question": "Every Monday at 9:00 the monitoring page of a serverless SQL warehouse shows many queued queries. Each query is quick once it starts. What is the best adjustment?",
+    "options": [
+      "A longer data retention period",
+      "A separate metastore for Mondays",
+      "A higher maximum cluster count",
+      "A smaller cluster size"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Queued queries that run fast point to a lack of parallel capacity. The maximum cluster count should cover the peak load.",
+    "source": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ03",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "SQL warehouses",
+    "question": "You are planning a pro SQL warehouse for about 40 queries running at the same moment. How many clusters does the usual guideline suggest?",
+    "options": [
+      "40",
+      "20",
+      "1",
+      "4"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "For classic and pro warehouses the guideline is one cluster for every 10 concurrent queries.",
+    "source": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ04",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Delta Lake",
+    "question": "A script inserts a row with a column called discount into a Delta table that has no such column. No evolution option is set. What does Delta Lake do?",
+    "options": [
+      "It adds the discount column silently",
+      "It rejects the insert with an error",
+      "It writes the row and drops the discount value",
+      "It stores discount in a hidden column"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Schema enforcement requires every inserted column to exist in the target. The insert fails, and the table stays as it was.",
+    "source": "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ05",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Delta Lake",
+    "question": "An INT value is inserted into a BIGINT column of a Delta table. What happens under schema enforcement?",
+    "options": [
+      "The column is changed to INT",
+      "The value is cast safely and stored",
+      "The value is stored as NULL",
+      "The insert fails, as the types differ"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Types have to match or be safely castable. INT fits into BIGINT with no loss, so the insert succeeds.",
+    "source": "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ06",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Delta Lake",
+    "question": "You want to try a risky UPDATE on a 5 TB production table without copying 5 TB and without touching production. What do you create?",
+    "options": [
+      "An external table on the same path",
+      "A deep clone of the table",
+      "A view on top of the table",
+      "A shallow clone of the table"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A shallow clone copies only the metadata and points at the existing data files. Changes made to the clone don't affect the source.",
+    "source": "https://docs.databricks.com/aws/en/delta/clone",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ07",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Delta Lake",
+    "question": "A shallow clone worked last month. Reading it now fails with FileNotFoundException, although nobody changed the clone. What is the likely cause?",
+    "options": [
+      "The source table received new rows after the clone was made",
+      "The clone passed its 30-day expiry date and was deleted",
+      "VACUUM on the source table removed files that the clone points to",
+      "A shallow clone can be read only by the person who created it"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "A shallow clone depends on the data files of its source. If this keeps happening, use a deep clone, which has its own copy of the files.",
+    "source": "https://docs.databricks.com/aws/en/delta/clone",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ08",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Compute",
+    "question": "A classic cluster has Photon on. A job that spends nearly all of its time in a Python UDF runs no faster. Why?",
+    "options": [
+      "Photon works only on SQL warehouses, never on clusters",
+      "Photon needs the cluster to be in dedicated access mode",
+      "Photon starts to help only from the second run of a job",
+      "Photon doesn't support UDFs, so that part runs on ordinary Spark"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Photon speeds up SQL and DataFrame operations. Work it can't handle, such as UDFs and RDD code, falls back to the Spark runtime.",
+    "source": "https://docs.databricks.com/aws/en/compute/photon",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ09",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Compute",
+    "question": "Interns keep creating classic clusters with 50 workers. The platform admin wants to cap size and cost but still let them create their own. What should the admin use?",
+    "options": [
+      "A compute policy assigned to the interns' group",
+      "An instance pool with 50 idle machines",
+      "A separate metastore for the interns",
+      "A row filter on the billing system table"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A compute policy can fix or limit cluster settings, cap the cost per cluster and limit how many clusters each user creates.",
+    "source": "https://docs.databricks.com/aws/en/admin/clusters/policies",
+    "published": "2026-12-25"
+  },
+  {
+    "id": "Day02RevQ10",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Compute",
+    "question": "An engineer looks for the switch that enables Photon on a serverless SQL warehouse. What do you tell them?",
+    "options": [
+      "It is under Performance and is off by default",
+      "It is available only on classic SQL warehouses",
+      "There is nothing to switch on, because Photon always runs there",
+      "It has to be set through the Clusters API"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Photon is always on for serverless compute and SQL warehouses. The checkbox exists only for classic clusters.",
+    "source": "https://docs.databricks.com/aws/en/compute/photon",
+    "published": "2026-12-25"
   }
 ]

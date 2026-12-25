@@ -208,7 +208,7 @@
       "folder": "Day02BatchLoadingAndCopyInto",
       "objective": "Ingest batch and semi-structured files, including nested JSON, and load them into Unity Catalog tables with COPY INTO",
       "weight": "21% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Friday"
     },
     {
