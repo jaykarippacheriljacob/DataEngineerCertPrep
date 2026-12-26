@@ -49,7 +49,7 @@
   else {
     var scores = p.scores.slice().sort(function (a, b) { return a.at < b.at ? -1 : 1; });
     var label = function (x) { return new Date(x.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
-    if (window.Chart) {
+    if (typeof window.Chart === "function") {
       var css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink").trim(), line = css.getPropertyValue("--line").trim();
       var axis = function (extra) { return Object.assign({ ticks: { color: ink }, grid: { color: line } }, extra); };
       new window.Chart($("ScoreChart"), { type: "line", data: { labels: scores.map(label), datasets: Object.keys(kinds).filter(function (k) { return scores.some(function (x) { return x.kind === k; }); }).map(function (k) {

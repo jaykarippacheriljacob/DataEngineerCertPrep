@@ -222,7 +222,7 @@
       "file": "WeekendTests/Week01Test.html",
       "objective": "40 new questions across every topic covered so far, weighted by exam weights",
       "weight": "All covered modules",
-      "published": false,
+      "published": true,
       "weekday": "Saturday"
     },
     {
