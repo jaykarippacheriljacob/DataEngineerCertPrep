@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend 1 project interview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b93f0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fbf4ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Mukta:wght@400;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../Assets/Theme.css">
+</head>
+<body class="ThemeSabha">
+<header class="TopBar"><nav aria-label="Main"><a class="Button" href="../../index.html">Home</a><a class="Button" href="../ProjectsHome.html">All projects</a><span class="Space"></span><button type="button" id="DarkToggle">Dark mode</button></nav><div class="Motif" aria-hidden="true"></div></header>
+<main class="Narrow">
+<p class="Small">Weekend 1, Sunday 27 December 2026</p>
+<h1>Weekend 1 project interview</h1>
+<p>Ten questions on the bronze load you built. You have three minutes for each answer. The timer starts when you begin to type, and you can go over, but the extra time is recorded.</p>
+<p>Finish the project first. Several questions ask for your own row counts and shares, and an answer without them can't score well on evidence.</p>
+<section class="Panel"><h2>How it is scored</h2><p>Each answer gets 1 to 4 points on five criteria. The scoring is strict: it counts what you wrote, and not what you may have meant.</p><div class="Scroll"><table><thead><tr><th>Criterion</th><th>Question behind it</th></tr></thead><tbody><tr><td>Correctness</td><td>Is it technically right?</td></tr><tr><td>Depth</td><td>Does it explain how and why?</td></tr><tr><td>Evidence</td><td>Does it use real numbers, table names or results from your project?</td></tr><tr><td>Trade-offs</td><td>Does it name an alternative and say why you didn't choose it?</td></tr><tr><td>Clarity</td><td>Is it direct, in order, and short enough to say in about 90 seconds?</td></tr></tbody></table></div>
+<p style="margin-top:1em">1 is wrong or missing. 2 is partly right but vague. 3 is solid, with an example. 4 is what a strong mid-level engineer would say. The verdict runs from Strong no hire to Strong hire.</p></section>
+<div id="App"></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<p class="Row"><a class="Button" href="ProjectBrief.html">Project brief</a></p>
+</main>
+<script src="../../Assets/SiteData.js"></script>
+<script src="../../Assets/Common.js"></script>
+<script>window.PAGE = {"ref":"Week01Project","title":"Weekend 1 project interview","seconds":180,"questions":[{"id":"W01I01","type":"Design and trade-offs","question":"You loaded the whole product file with one full reload. Why not COPY INTO or Auto Loader, and when would you switch?"},{"id":"W01I02","type":"Design and trade-offs","question":"You kept every source column in bronze, although the business question needs only a few of them. What did you gain, what does it cost, and what would make you change your mind?"},{"id":"W01I03","type":"Technical depth","question":"Walk me through what happens between running your load cell and the moment another user can query the new version of the table."},{"id":"W01I04","type":"Technical depth","question":"The same barcode appears twice in your bronze table with different product names. How would you decide which row silver should keep?"},{"id":"W01I05","type":"Technical depth","question":"Next month the export gains three new columns and one column is renamed. What happens to your load, to the table, and to queries that already use it?"},{"id":"W01I06","type":"Debugging","question":"Your bronze table has 3% fewer rows than the source file has lines. Walk me through how you would find out why."},{"id":"W01I07","type":"Debugging","question":"The load finished without an error, but nova_group contains values such as en:france. What do you think happened, and how do you prove it?"},{"id":"W01I08","type":"Numbers and results","question":"How many products did you load, and what share of them can be used for the price question? How do you know those numbers are right?"},{"id":"W01I09","type":"Numbers and results","question":"Which NOVA group is the largest in your data? What does that tell a grocery buyer, and what does it not tell them?"},{"id":"W01I10","type":"Scale","question":"Imagine the file were 100 times bigger, about 900 GB unzipped, and arrived every day. What would you do differently?"}]};</script>
+<script src="../../Assets/Interview.js"></script>
+</body>
+</html>

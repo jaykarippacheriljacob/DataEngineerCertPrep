@@ -129,5 +129,5 @@
   if (toggle) toggle.addEventListener("click", function () { var p = change(function (x) { x.dark = !x.dark; }); setDark(p.dark); });
 
   window.Prep = { load: load, save: save, change: change, notice: notice, el: el, shuffle: shuffle, answered: answered, complete: complete,
-    opens: opens, finishedAt: finishedAt, streak: streak, weakTopics: weakTopics, exportProgress: exportProgress, importProgress: importProgress };
+    opens: opens, finishedAt: finishedAt, streak: streak, weakTopics: weakTopics, exportProgress: exportProgress, importProgress: importProgress, download: download };
 })();

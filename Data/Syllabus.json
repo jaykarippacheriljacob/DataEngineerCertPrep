@@ -236,7 +236,7 @@
       "file": "MockExams/Mock01Databricks.html",
       "objective": "Full mock in the real exam format",
       "weight": "Exam weights",
-      "published": false,
+      "published": true,
       "questions": 45,
       "minutes": 90,
       "weekday": "Sunday"
