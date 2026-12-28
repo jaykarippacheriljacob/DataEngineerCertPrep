@@ -253,7 +253,7 @@
       "folder": "Day03AutoLoaderSchemaEvolution",
       "objective": "Ingest files incrementally with Auto Loader, including schema inference and evolution",
       "weight": "21% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Monday"
     },
     {

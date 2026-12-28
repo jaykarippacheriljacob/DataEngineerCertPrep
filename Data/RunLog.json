@@ -32,5 +32,15 @@
     "questions": 45,
     "repeats": 0,
     "bankSize": 195
+  },
+  {
+    "date": "2026-12-28",
+    "ref": "Day03",
+    "questions": 50,
+    "repeats": 0,
+    "bankSize": 255,
+    "cards": 20,
+    "revision": 10,
+    "labTasks": 5
   }
 ]
