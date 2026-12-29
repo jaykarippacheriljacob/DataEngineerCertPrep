@@ -268,7 +268,7 @@
       "folder": "Day04LakeflowConnectAndExternalSources",
       "objective": "Choose an ingestion method and ingest from external systems with Lakeflow Connect, JDBC/ODBC and REST",
       "weight": "21% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Tuesday"
     },
     {
