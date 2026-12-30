@@ -283,7 +283,7 @@
       "folder": "Day05BronzeToSilverCleaning",
       "objective": "Clean bronze data into silver with PySpark and SQL: types, nulls, explode, deduplication, column and row changes",
       "weight": "22% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Wednesday"
     },
     {

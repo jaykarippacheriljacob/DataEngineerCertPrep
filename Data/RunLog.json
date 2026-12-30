@@ -52,5 +52,15 @@
     "cards": 20,
     "revision": 10,
     "labTasks": 5
+  },
+  {
+    "date": "2026-12-30",
+    "ref": "Day05",
+    "questions": 50,
+    "repeats": 0,
+    "bankSize": 385,
+    "cards": 20,
+    "revision": 20,
+    "labTasks": 5
   }
 ]
