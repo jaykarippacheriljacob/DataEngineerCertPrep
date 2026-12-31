@@ -298,7 +298,7 @@
       "folder": "Day06JoinsAggregationsAndTuning",
       "objective": "Combine data with inner, left, broadcast and cross joins and unions, aggregate it, and set basic Spark tuning parameters",
       "weight": "22% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Thursday"
     },
     {
