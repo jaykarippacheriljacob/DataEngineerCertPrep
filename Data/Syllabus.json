@@ -313,7 +313,7 @@
       "folder": "Day07GoldObjectsAndDataQuality",
       "objective": "Choose between materialized views, views and streaming tables for gold, and apply data quality checks",
       "weight": "22% of the exam",
-      "published": false,
+      "published": true,
       "weekday": "Friday"
     },
     {

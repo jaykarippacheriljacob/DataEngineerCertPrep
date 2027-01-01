@@ -72,5 +72,15 @@
     "cards": 20,
     "revision": 20,
     "labTasks": 5
+  },
+  {
+    "date": "2027-01-01",
+    "ref": "Day07",
+    "questions": 50,
+    "repeats": 0,
+    "bankSize": 525,
+    "cards": 20,
+    "revision": 20,
+    "labTasks": 5
   }
 ]
