@@ -9973,5 +9973,765 @@
     "explanation": "subscribePattern takes a Java regular expression, such as orders_.*. subscribe needs the full list of names.",
     "source": "https://docs.databricks.com/aws/en/connect/streaming/kafka/",
     "published": "2027-01-01"
+  },
+  {
+    "id": "Week02TestQ01",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Delta Lake",
+    "question": "A Delta table feels slow, and you suspect thousands of tiny files. Which command shows the number of files and the total size in one row?",
+    "options": [
+      "DESCRIBE DETAIL",
+      "SHOW COLUMNS",
+      "DESCRIBE HISTORY",
+      "VACUUM ... DRY RUN"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "DESCRIBE DETAIL returns numFiles and sizeInBytes for the latest version. Divide the size by the file count to get the average file size.",
+    "source": "https://docs.databricks.com/aws/en/delta/table-details",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ02",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Unity Catalog",
+    "question": "A file report.csv sits in the folder 2026 of the volume landing. The volume belongs to the schema bronze in the catalog main. Which path opens it?",
+    "options": [
+      "/Volumes/landing/2026/report.csv",
+      "/main/bronze/volumes/landing/2026/report.csv",
+      "main.bronze.landing.2026.report.csv",
+      "/Volumes/main/bronze/landing/2026/report.csv"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A volume path starts with /Volumes, followed by catalog, schema and volume, and then the folders. Dots are for tables and views.",
+    "source": "https://docs.databricks.com/aws/en/volumes/volume-files",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ03",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Compute",
+    "question": "A notebook runs the SQL command CACHE TABLE sales. After moving to serverless compute it stops at this line. What is the reason?",
+    "options": [
+      "The table is too large for the serverless cache",
+      "Caching works only after an OPTIMIZE of the table",
+      "Serverless compute doesn't support that command",
+      "The user needs the MODIFY privilege to cache it"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "CACHE TABLE, UNCACHE TABLE and CLEAR CACHE raise exceptions on serverless compute. The usual fix is to remove the line.",
+    "source": "https://docs.databricks.com/aws/en/compute/serverless/limitations",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ04",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Compute",
+    "question": "A serverless notebook in India stamps rows with the current time, and the displayed hours are 5.5 behind the clock on the wall. What explains this?",
+    "options": [
+      "Serverless compute starts with a delay of some hours",
+      "The session time zone is UTC by default",
+      "The workspace was created in another region",
+      "Delta Lake removes the hours from timestamps"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "On serverless compute, spark.sql.session.timeZone is Etc/UTC unless you set it. It is one of the few Spark properties you may change there.",
+    "source": "https://docs.databricks.com/aws/en/compute/serverless/limitations",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ05",
+    "exam": "Databricks",
+    "module": 1,
+    "topic": "Unity Catalog",
+    "question": "You ask for the location, format and clustering columns of one Delta table, from a SQL query. Which of these gives all three?",
+    "options": [
+      "DESCRIBE HISTORY on the table",
+      "SHOW TABLES in its schema",
+      "DESCRIBE DETAIL on the table",
+      "SELECT * from the table LIMIT 1"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "DESCRIBE DETAIL has the fields format, location and clusteringColumns, among others. The history shows operations and not the layout.",
+    "source": "https://docs.databricks.com/aws/en/delta/table-details",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ06",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Auto Loader",
+    "question": "An Auto Loader stream uses classic file notification mode, and now and then the cloud loses an event. Which option makes the stream look through the folder regularly for missed files?",
+    "options": [
+      "cloudFiles.cleanSource",
+      "cloudFiles.maxFilesPerTrigger",
+      "cloudFiles.schemaHints",
+      "cloudFiles.backfillInterval"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "backfillInterval, for example '1 day', starts a full listing at that interval. Only files that weren't processed yet are loaded.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ07",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Auto Loader",
+    "question": "A stream uses managed file events. A colleague wants to add cloudFiles.backfillInterval to be safe. What do you say?",
+    "options": [
+      "Leave it out, since file events already backfill about once a day",
+      "Add it with a value under one hour",
+      "Add it, since file events never look at the folder again",
+      "Leave it out, since backfills load every file a second time"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Databricks advises against the option with file events, which run their own backfill about every 24 hours.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ08",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Auto Loader",
+    "question": "To keep its state small, someone sets cloudFiles.maxFileAge to a very low value. What is the danger?",
+    "options": [
+      "The checkpoint can no longer be read",
+      "All columns turn into strings",
+      "The stream switches to directory listing",
+      "Files can be loaded twice or missed"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "maxFileAge makes the stream forget old files. Databricks suggests a careful value such as 90 days, and 14 days is the minimum.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ09",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Auto Loader",
+    "question": "You want an alert when an Auto Loader stream falls behind. Which metric tells you how many discovered files still wait?",
+    "options": [
+      "numFilesOutstanding",
+      "inputRowsPerSecond",
+      "approx_count_distinct",
+      "numOutputRows"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Auto Loader reports numFilesOutstanding and numBytesOutstanding for each batch. Numbers that keep rising mean that the stream can't keep up.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ10",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Auto Loader",
+    "question": "A file is listed by a stream, and then another process deletes it before it is read. How do the defaults of ignoreMissingFiles differ?",
+    "options": [
+      "Both fail until the file is back",
+      "Auto Loader carries on, and COPY INTO fails",
+      "Both carry on and write a NULL row",
+      "COPY INTO carries on, and Auto Loader fails"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "The default of ignoreMissingFiles is true for COPY INTO and false for Auto Loader. You can set it to true for a stream as well.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ11",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Reading files",
+    "question": "A folder holds 300 text files, one contract in each. You want a table with one row per contract. What do you set when reading the text format?",
+    "options": [
+      "multiLine = false",
+      "lineSep = ' '",
+      "wholetext = true",
+      "header = true"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "By default the text reader makes one row per line. With wholetext it puts each file into a single row.",
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ12",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Structured Streaming",
+    "question": "A foreachBatch function appends to a Delta table. The cluster dies right after the write, and the stream restarts. What can happen without extra settings?",
+    "options": [
+      "The same batch is written twice",
+      "The stream needs a new checkpoint",
+      "The batch is skipped for good",
+      "The table goes back to its first version"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "foreachBatch gives at-least-once writes. If the stream fails before it records the batch as done, it runs the batch again.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ13",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Structured Streaming",
+    "question": "Inside foreachBatch you want Delta to skip a batch that was already written. Which write options do you set?",
+    "options": [
+      "replaceWhere, with the current timestamp",
+      "txnAppId and txnVersion, with the batch ID as the version",
+      "checkpointLocation, with a new folder per batch",
+      "mergeSchema and overwriteSchema, both set to true"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Delta remembers the last version for each application ID. When the stream replays a batch with the same ID, the write is ignored.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ14",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Structured Streaming",
+    "question": "Why can batchId be used to recognise a repeated micro-batch in foreachBatch?",
+    "options": [
+      "Each retry raises the ID by one",
+      "A replayed batch keeps the same ID",
+      "The ID is a hash of the first row",
+      "The ID is the time of the write"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Spark gives a replayed batch the ID it had before. That makes it a safe key for skipping duplicates.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ15",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Structured Streaming",
+    "question": "One stream must fill two Delta tables. Today a single foreachBatch function writes them one after the other, and each batch is slow. What does Databricks recommend?",
+    "options": [
+      "A larger batch, so that there are fewer writes",
+      "A shared checkpoint for both of the tables",
+      "A separate streaming writer for each table",
+      "A MERGE that targets both tables in one go"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Writes inside one foreachBatch run in sequence. Separate writers run in parallel, and each has its own checkpoint.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ16",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Streaming tables",
+    "question": "CREATE OR REFRESH STREAMING TABLE t AS SELECT * FROM read_files('/Volumes/main/raw/in') is rejected, because the query is not a streaming query. What is missing?",
+    "options": [
+      "A checkpoint path in TBLPROPERTIES",
+      "The option format => 'cloudFiles'",
+      "A SCHEDULE clause after the table name",
+      "The STREAM keyword before read_files"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A streaming table needs a streaming source, so you write FROM STREAM read_files(...). Without STREAM it is a batch read.",
+    "source": "https://docs.databricks.com/aws/en/sql/mv-st/streaming",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ17",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Streaming tables",
+    "question": "Your streaming table in Databricks SQL reads from a Kafka topic that keeps messages for three days. A colleague plans REFRESH ... FULL. What do you warn about?",
+    "options": [
+      "The refresh would add every row a second time",
+      "The table would turn into a view",
+      "The topic would be emptied by the refresh",
+      "Rows older than three days would be lost"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A full refresh empties the table and reads the source again. Kafka can only give back what it still holds.",
+    "source": "https://docs.databricks.com/aws/en/sql/mv-st/streaming",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ18",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Change data",
+    "question": "A change feed delivers an update with sequence 7 first, and then an older one with sequence 6 for the same key. What does an AUTO CDC flow of SCD type 1 keep?",
+    "options": [
+      "Neither, as the order is broken",
+      "The change with sequence 6, as it came last",
+      "The change with sequence 7",
+      "Both changes, in two rows"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "AUTO CDC orders events by the sequence column and not by arrival. The late, older change is left out.",
+    "source": "https://docs.databricks.com/aws/en/ldp/cdc",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ19",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Change data",
+    "question": "In your change feed two events for a key can have the same timestamp. An extra column, event_no, settles the order. How do you tell AUTO CDC?",
+    "options": [
+      "Add event_no to the list of keys",
+      "Run the flow twice, once for each column",
+      "Sequence by a STRUCT of the timestamp and event_no",
+      "Cast the timestamp to a date first"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "A struct is ordered by its first field and then by the second. Adding event_no to the keys would make each event its own record.",
+    "source": "https://docs.databricks.com/aws/en/ldp/cdc",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ20",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Change data",
+    "question": "A source marks removed customers with operation = 'DELETE' in its change feed. What makes AUTO CDC remove them from the target?",
+    "options": [
+      "An expectation with DROP ROW",
+      "A filter that leaves these rows out",
+      "The apply_as_deletes condition",
+      "A nightly VACUUM of the target"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "apply_as_deletes takes the condition that marks a delete. A filter would hide the event, and the customer would stay in the target.",
+    "source": "https://docs.databricks.com/aws/en/ldp/cdc",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ21",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Change data",
+    "question": "A system has no change feed. It only sends a complete copy of its customer table each night. Which pipeline feature works out the inserts, updates and deletes?",
+    "options": [
+      "Auto Loader in rescue mode",
+      "COPY INTO with force",
+      "A materialized view with a schedule",
+      "AUTO CDC FROM SNAPSHOT"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "It compares one snapshot with the one before. A key that is missing from the newer snapshot is treated as deleted.",
+    "source": "https://docs.databricks.com/aws/en/ldp/cdc",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ22",
+    "exam": "Databricks",
+    "module": 2,
+    "topic": "Change data",
+    "question": "Customers are kept as SCD type 2 by AUTO CDC. The column last_login changes daily and fills the table with versions nobody needs. What do you change?",
+    "options": [
+      "Delete old versions with VACUUM",
+      "Leave last_login out of the history tracking",
+      "Add last_login to the keys",
+      "Switch to a shorter sequence column"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "TRACK HISTORY ON * EXCEPT (last_login) keeps the column, but a change to it no longer creates a new version.",
+    "source": "https://docs.databricks.com/aws/en/ldp/cdc",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ23",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "MERGE",
+    "question": "A MERGE fails with the message that multiple source rows matched the same target row. What is the right fix?",
+    "options": [
+      "Run the merge again with more memory",
+      "Remove the key from the target table",
+      "Turn on schema evolution for the merge",
+      "Keep one source row per key before the merge"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Delta can't know which of the source rows should win. Deduplicate the source first, for example with row_number.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ24",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "MERGE",
+    "question": "Each night you receive the full list of active products. Products that are missing from the list should be deleted from the target. Which MERGE clause does this?",
+    "options": [
+      "WHEN NOT MATCHED THEN DELETE",
+      "WHEN NOT MATCHED BY SOURCE THEN DELETE",
+      "WHEN NOT MATCHED BY TARGET THEN DELETE",
+      "WHEN MATCHED THEN DELETE"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "BY SOURCE covers target rows that have no partner in the source. NOT MATCHED alone means the opposite, so it can only insert.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ25",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "MERGE",
+    "question": "In WHEN NOT MATCHED BY SOURCE THEN UPDATE SET, a colleague wants to copy a value from the source row. Why can't this work?",
+    "options": [
+      "These rows have no source row to read from",
+      "Only numeric columns may be set here",
+      "UPDATE is not allowed in this clause",
+      "The source is locked during a merge"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "The clause applies to target rows without a match, so expressions may use target columns only. A typical use is SET is_active = false.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ26",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "MERGE",
+    "question": "A MERGE has one clause: WHEN MATCHED AND s.updated_at > t.updated_at THEN UPDATE SET *. A matching source row is older than the target row. What happens to the target row?",
+    "options": [
+      "It stays as it is",
+      "It appears twice",
+      "It is deleted",
+      "It gets the older values"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "When no matched clause has a true condition, the row isn't touched. This is a common way to ignore changes that arrive late.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ27",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "MERGE",
+    "question": "Your MERGE inserts new customers with INSERT (id, name) VALUES (s.id, s.name). The target also has a column city without a default. What do new rows have in city?",
+    "options": [
+      "An empty string",
+      "NULL",
+      "The value from the source, if it has a city column",
+      "The city of the row before"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Columns left out of the insert list get their default, or NULL when there is none. INSERT * would have taken the city as well.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ28",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Aggregations",
+    "question": "sales has the columns year, region, quarter and amount. You PIVOT on quarter with sum(amount), but want one row per year. You get one row per year and region. Why?",
+    "options": [
+      "sum(amount) has to be replaced by max",
+      "PIVOT always adds the second column",
+      "Every column not named in the PIVOT becomes a group",
+      "The region column contains NULL values"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "PIVOT groups by all the columns that are left over. Select only year, quarter and amount in a subquery first.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-pivot",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ29",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Aggregations",
+    "question": "Someone writes PIVOT (sum(amount) FOR month IN (SELECT DISTINCT month FROM sales)) in Databricks SQL, and it fails. What does the IN list need?",
+    "options": [
+      "A temporary view with the months",
+      "A subquery with ORDER BY",
+      "A column of the type ARRAY",
+      "Literal values, such as 1, 2, 3"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "The values of a SQL PIVOT must be literals. In PySpark, pivot can find the values itself, at the price of an extra pass over the data.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-pivot",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ30",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Joins and hints",
+    "question": "A query contains a BROADCAST hint for one table and a MERGE hint for the other. Which strategy does Spark try to use?",
+    "options": [
+      "Sort merge, as it is the safer choice",
+      "Broadcast, as it has the highest priority",
+      "The one that is written last",
+      "Neither, as the two hints cancel out"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "The order is BROADCAST, MERGE, SHUFFLE_HASH, SHUFFLE_REPLICATE_NL. Spark logs a warning about the hint it overrides.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ31",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Joins and hints",
+    "question": "A table of 60 MB is over the automatic broadcast threshold. You know that it fits in memory and add a BROADCAST hint. What does the threshold do now?",
+    "options": [
+      "It splits the table into parts of 10 MB",
+      "Nothing, as the hint works regardless of the size setting",
+      "It blocks the broadcast until you raise it",
+      "It turns the join into a cross join"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "The hint asks for a broadcast whatever autoBroadcastJoinThreshold says. You then have to be sure yourself that the table fits.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ32",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Joins and hints",
+    "question": "A SQL job writes its result as 900 very small files. Which hint asks Spark to produce files of a sensible size and to split skewed partitions?",
+    "options": [
+      "SHUFFLE_HASH",
+      "COALESCE(1)",
+      "REPARTITION_BY_RANGE",
+      "REBALANCE"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "REBALANCE aims at evenly sized output partitions. It needs adaptive query execution, otherwise it is ignored.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ33",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Watermarks",
+    "question": "Two streams are joined with a LEFT OUTER JOIN. Without watermarks the query is refused. Why does Spark need them here?",
+    "options": [
+      "To remove duplicates before the join",
+      "To choose which stream is broadcast",
+      "To sort both streams by time",
+      "To know when a row can no longer find a match"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "An unmatched row is written with NULLs only once no match can come any more. The watermark sets that moment.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ34",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Watermarks",
+    "question": "A stream counts orders per hour in append mode, with a watermark of 30 minutes. The row for 10:00 to 11:00 isn't in the table at 11:05. What is going on?",
+    "options": [
+      "Append mode writes results once a day",
+      "The watermark has to be longer than the window",
+      "The window is written only after the watermark passes its end",
+      "The stream has lost the events of that hour"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "In append mode a window is final when it is written. Spark has to see events later than 11:30 before it can close that hour.",
+    "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ35",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Gold objects",
+    "question": "Revenue for a region is NULL in every source row. A materialized view computes SUM(revenue) per region. What does it show for this region?",
+    "options": [
+      "NULL",
+      "0",
+      "No row for the region",
+      "An error for that region"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "The documentation lists this as a limitation: in a materialized view, a sum over only NULL values gives zero. A plain query returns NULL.",
+    "source": "https://docs.databricks.com/aws/en/sql/mv-st/materialized",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ36",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Gold objects",
+    "question": "A materialized view selects current_date() AS report_day next to its totals. Every refresh is a full recompute. What is the cause?",
+    "options": [
+      "The use of totals in the view",
+      "The missing ORDER BY clause",
+      "The time function in the SELECT list",
+      "The name report_day, which is reserved"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Functions such as current_date() allow incremental refresh only in a WHERE clause. In the SELECT list they change every row each day.",
+    "source": "https://docs.databricks.com/aws/en/optimizations/incremental-refresh",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ37",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Gold objects",
+    "question": "Refreshing a materialized view takes too long. An analyst makes the SQL warehouse two sizes larger, and nothing changes. Why?",
+    "options": [
+      "Refreshes always take a fixed time",
+      "The refresh runs on its own serverless pipeline",
+      "The warehouse needs a day to grow",
+      "The view has to be dropped and created again first"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "The warehouse only starts and coordinates the refresh. The work is done by a serverless pipeline that belongs to the view.",
+    "source": "https://docs.databricks.com/aws/en/sql/mv-st/materialized",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ38",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Gold objects",
+    "question": "A streaming table filters out test orders. You remove this filter from its definition today. What is in the table after the next normal refresh?",
+    "options": [
+      "No test orders at all",
+      "All test orders since the beginning",
+      "Only the test orders from before today",
+      "New test orders, but not the earlier ones"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A new definition applies to rows processed from then on. To get the earlier rows you need a full refresh, if the source still has them.",
+    "source": "https://docs.databricks.com/aws/en/sql/mv-st/streaming",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ39",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Gold objects",
+    "question": "Two teams each have a Lakeflow pipeline, and both want to write to the streaming table silver.events. What do you tell them?",
+    "options": [
+      "It works if their schedules don't overlap",
+      "It works if both pipelines use serverless",
+      "The second pipeline has to use COPY INTO",
+      "Only one pipeline can own and update the table"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "A streaming table belongs to one pipeline. That pipeline can hold several flows with the same target, so both sources can go in there.",
+    "source": "https://docs.databricks.com/aws/en/ldp/streaming-tables",
+    "published": "2027-01-02"
+  },
+  {
+    "id": "Week02TestQ40",
+    "exam": "Databricks",
+    "module": 3,
+    "topic": "Window functions",
+    "question": "A developer writes rank() OVER (PARTITION BY city ORDER BY sales ROWS BETWEEN 2 PRECEDING AND CURRENT ROW). Spark rejects it. What has to go?",
+    "options": [
+      "The PARTITION BY part",
+      "The ROWS BETWEEN part",
+      "The OVER keyword",
+      "The ORDER BY part"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Ranking functions need an ORDER BY but can't have a window frame. Frames are for aggregates such as sum and avg.",
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-window-functions",
+    "published": "2027-01-02"
   }
 ]
